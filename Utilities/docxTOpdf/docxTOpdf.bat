@@ -16,7 +16,7 @@ if %errorlevel% NEQ 0 (
 	
 	REM Verify installation again.
 	where docx2pdf >nul 2>&1
-	if %ERRORLEVEL% NEQ 0 (
+	if %errorlevel% NEQ 0 (
 		echo Installation failed or command not found.
 		echo Please ensure Python is added to your PATH.
 		pause
