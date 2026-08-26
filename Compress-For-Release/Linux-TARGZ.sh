@@ -46,6 +46,13 @@ echo "Done!" && echo -n "Including '$VARIABLES_FILE_NAME' in release... "
 mkdir -p "$CONFIGS_DIR"
 cp "$VARIABLES_FILE" "$CONFIGS_DIR"
 
+# Make files to be executable.
+if [ -n "$Executable" ]; then
+	echo "Done!" && echo -n "Applying executable permissions... "
+	
+	(cd "$STAGING_DIR" && chmod $Executable 2>/dev/null)
+fi
+
 echo "Done!" && echo -n "Compressing into .tar.gz file... "
 mkdir -p "$ZIP_FOLDER"
 tar -czf "$ZIP_FILE" -C "$STAGING_DIR" .
