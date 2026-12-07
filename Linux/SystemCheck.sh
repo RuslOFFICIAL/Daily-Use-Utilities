@@ -1,34 +1,34 @@
 #!/bin/bash
-[ -n "$BASH_VERSION" ] && set +H
+[ -n "${BASH_VERSION}" ] && set +H
 cd "$(dirname "$0")" || exit
 
 # Admin check.
-if [ "$EUID" -ne 0 ]; then
+if [ "${EUID}" -ne 0 ]; then
 	echo "Failure: This script must be run as an Administrator (sudo)."
 	read -r -s -p "Press [Enter] to continue..." && exit 1
 fi
 
 # Variables.
 VARIABLES_FILE_NAME="Variables.conf"
-VARIABLES_FILE="../Configs/$VARIABLES_FILE_NAME"
+VARIABLES_FILE="../Configs/${VARIABLES_FILE_NAME}"
 
 # Configs.
-if [ -f "$VARIABLES_FILE" ]; then
+if [ -f "${VARIABLES_FILE}" ]; then
 	while IFS='=' read -r key value; do
-		[[ "$key" =~ ^#.* ]] || [[ -z "$key" ]] && continue
+		[[ "${key}" =~ ^#.* ]] || [[ -z "${key}" ]] && continue
 		clean_value="${value%$'\r'}"
-		export "$key=$clean_value"
-	done < "$VARIABLES_FILE"
+		export "${key}=${clean_value}"
+	done < "${VARIABLES_FILE}"
 else
-	echo "Warning: File not found at '$VARIABLES_FILE'!" && echo "Check if there is that file or download it from the repository!\n"
+	echo -e "Warning: File not found at '${VARIABLES_FILE}'!" && echo "Check if there is that file or download it from the repository!\n"
 fi
 
-echo -e "SystemCheck $SystemCheck_Version\n"
+echo -e "SystemCheck ${SystemCheck_Version}\n"
 
 # Confirmation.
 while true; do
 	read -r -e -p "Run this script? (Y/N) " confirmation
-	case "$confirmation" in
+	case "${confirmation}" in
 		[Yy]* ) echo; break ;;
 		[Nn]* ) echo -e "\nOperation cancelled by user.\n"; read -r -s -p "Press [Enter] to continue..."; exit 0 ;;
 		* ) echo -e "Please answer Y or n.\n" ;;
