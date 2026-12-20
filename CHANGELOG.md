@@ -7,7 +7,7 @@ Each version's date is the date of its last commit.
 ## [Unreleased]
 
 ### Added
-- `CHANGELOG.md`, `SECURITY.md` and `.gitattributes`.
+- `CHANGELOG.md`, `SECURITY.md`, `CONTRIBUTORS.md`, `.gitattributes`.
 - `-r` flag to `read` commands in Linux scripts.
 - `{}` to `$` variables in Linux scripts to prevent possible bugs.
 
