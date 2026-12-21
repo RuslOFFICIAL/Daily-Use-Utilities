@@ -5,7 +5,7 @@ cd "$(dirname "${0}")" || exit
 # Admin check.
 if [ "${EUID}" -ne 0 ]; then
 	echo "Failure: This script must be run as an Administrator (sudo)."
-	read -r -s -p "Press [Enter] to continue..." && exit 1
+	read -r -s -p "Press [Enter] to continue..."; exit 1
 fi
 
 # Variables.
@@ -58,4 +58,4 @@ fi
 
 # End.
 echo -e "\nDone!"
-read -r -s -p "Press [Enter] to continue..." && exit 0
+read -r -s -p "Press [Enter] to continue..."; exit 0

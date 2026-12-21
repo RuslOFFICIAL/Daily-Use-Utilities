@@ -70,4 +70,4 @@ rm -rf "${STAGING_DIR}"
 
 echo "Done!" && echo -e "\nDone!"
 echo "The release is ready inside the 'Releases' folder."
-read -r -s -p "Press [Enter] to continue..." && exit 0
+read -r -s -p "Press [Enter] to continue..."; exit 0

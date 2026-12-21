@@ -26,19 +26,19 @@ read -r -e -p "Enter the destination .TAR.GZ path (e.g. /Path/To/File.tar.gz): "
 # Check and Clean.
 if [ -z "${SourceDir}" ] || [ -z "${ArchivePath}" ]; then
 	echo -e "No valid directory or output path was provided.\n"
-	read -r -s -p "Press [Enter] to exit..." && exit 1
+	read -r -s -p "Press [Enter] to exit..."; exit 1
 fi
 SourceDir="${SourceDir/#\~/${HOME}}"
 ArchivePath="${ArchivePath/#\~/${HOME}}"
 
 if [ ! -d "${SourceDir}" ]; then
 	echo -e "[ERROR] Source directory does not exist.\n"
-	read -r -s -p "Press [Enter] to exit..." && exit 1
+	read -r -s -p "Press [Enter] to exit..."; exit 1
 fi
 SourceDir="$(cd "${SourceDir}" && pwd)"
 if [[ "$(realpath -m "${ArchivePath}")" == "${SourceDir}"/* ]]; then
 	echo -e "[ERROR] The archive can't be created inside the folder being archived.\n"
-	read -r -s -p "Press [Enter] to exit..." && exit 1
+	read -r -s -p "Press [Enter] to exit..."; exit 1
 fi
 if [ -e "${ArchivePath}" ]; then
 	read -r -p "'${ArchivePath}' exists. Overwrite? (y/N) " ow
@@ -57,4 +57,4 @@ fi
 
 # End.
 echo -e "\nDone!"
-read -r -s -p "Press [Enter] to continue..." && exit 0
+read -r -s -p "Press [Enter] to continue..."; exit 0

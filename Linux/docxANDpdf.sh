@@ -37,7 +37,7 @@ OutputDir="${OutputDir/#\~/${HOME}}"
 # Validate and Prepare Directories.
 if [ -z "${InputDir}" ] || [ ! -d "${InputDir}" ]; then
 	echo -e "Error: Source directory does not exist.\n"
-	read -r -s -p "Press [Enter] to exit..." && exit 1
+	read -r -s -p "Press [Enter] to exit..."; exit 1
 fi
 
 if [ ! -d "${OutputDir}" ]; then
@@ -52,7 +52,7 @@ if [ "${choicev}" == "1" ]; then
 	SOFFICE="$(command -v soffice || command -v libreoffice)"
 	if [ -z "${SOFFICE}" ]; then
 		echo -e "Error: LibreOffice not found (e.g. 'sudo apt install libreoffice-writer').\n"
-		read -r -s -p "Press [Enter] to exit..." && exit 1
+		read -r -s -p "Press [Enter] to exit..."; exit 1
 	fi
 	for f in "${InputDir}"/*.docx; do
 		echo "Processing: $(basename "${f}")"
@@ -67,7 +67,7 @@ else
 			echo "Success!"
 		else
 			echo -e "[ERROR] Install failed (try a venv or pipx).\n"
-			read -r -s -p "Press [Enter] to exit..." && exit 1
+			read -r -s -p "Press [Enter] to exit..."; exit 1
 		fi
 	fi
 	for f in "${InputDir}"/*.pdf; do
@@ -79,4 +79,4 @@ fi
 
 # End.
 echo -e "\nDone!"
-read -r -s -p "Press [Enter] to continue..." && exit 0
+read -r -s -p "Press [Enter] to continue..."; exit 0
