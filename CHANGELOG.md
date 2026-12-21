@@ -13,6 +13,7 @@ Each version's date is the date of its last commit.
 
 ### Changed
 - Updated `.gitignore`.
+- `#!/bin/bash` to `#!/usr/bin/env bash` in `.sh` scripts.
 
 ## [7.7.4] - 2026-11-14
 
