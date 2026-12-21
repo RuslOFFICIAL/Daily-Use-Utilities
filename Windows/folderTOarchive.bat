@@ -35,20 +35,20 @@ goto End
 
 REM Clean up potential old file.
 :Clean
+if not exist "%SourceDir%\" (
+	echo [ERROR] Source directory not found.
+	goto End
+)
 if exist "%ArchivePath%" (
-	echo Attempting to remove existing file...
-	del /f /q "%ArchivePath%" 2>nul
-	if exist "%ArchivePath%" (
-		echo [ERROR] Could not delete existing zip. Please close the file and try again. & echo.
-		pause & exit /b
-	)
+	set /p "Ow='%ArchivePath%' exists. Overwrite? (y/N) "
+	if /i not "!Ow!"=="Y" ( echo Cancelled. & goto End )
 )
 goto Compress
 
 REM Compress.
 :Compress
 echo Compressing files...
-powershell -Command "Compress-Archive -Path '%SourceDir%' -DestinationPath '%ArchivePath%' -Force"
+powershell -NoProfile -Command "Compress-Archive -LiteralPath '%SourceDir%' -DestinationPath '%ArchivePath%' -Force"
 if %errorlevel% EQU 0 (
 	echo. & echo Success! Created: %ArchivePath%
 ) else (

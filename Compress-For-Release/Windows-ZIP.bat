@@ -34,6 +34,7 @@ for %%f in ("%ZipFolder%\DUU_*-Windows.zip") do (
 )
 
 echo Preparing release folder...
+if exist "%StagingDir%" rmdir /s /q "%StagingDir%"
 robocopy "%SourceDir%" "%StagingDir%" /E /XF *.conf *.lnk DUU-Linux.sh /XD TempReleaseWin TempReleaseLinux Releases .git Linux Configs
 
 echo Including all '.example' files in release...

@@ -32,6 +32,7 @@ echo -n "Cleaning release folder... "
 rm -f "${ZIP_FOLDER}"/DUU_*-Linux.tar.gz
 
 echo "Done!" && echo -n "Preparing release folder... "
+rm -rf "${STAGING_DIR}"
 mkdir -p "${STAGING_DIR}"
 
 echo "Done!" && echo -n "Copying files... "
@@ -47,11 +48,9 @@ for item in ../*; do
 done
 shopt -u dotglob
 
-echo "Done!" && echo -n "Including all '.example' files in release... "
-cp ../Configs/*.example "${CONFIGS_DIR}/"
-
-echo "Done!" && echo -n "Including '${VARIABLES_FILE_NAME}' and '${INCLUDE_FILE_1_NAME}' in release... "
+echo "Done!" && echo -n "Including '.example' and config files in release... "
 mkdir -p "${CONFIGS_DIR}"
+cp ../Configs/*.example "${CONFIGS_DIR}/"
 cp "${VARIABLES_FILE}" "${CONFIGS_DIR}"
 cp "${INCLUDE_FILE_1}" "${CONFIGS_DIR}"
 

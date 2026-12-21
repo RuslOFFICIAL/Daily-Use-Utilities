@@ -26,15 +26,15 @@ REM User input.
 :UserInput
 set /p InputDir="Enter the source directory with input files (e.g. C:\Path\To\Input-Folder): "
 set /p OutputDir="Enter the output directory for output files (e.g. C:\Path\To\Output-Folder): "
+set "InputDir=%InputDir:"=%"
+set "OutputDir=%OutputDir:"=%"
+
 goto CheckDir
 
 REM Check directory.
 :CheckDir
 if "%InputDir%"=="" goto EmptyDir
-if not exist "%OutputDir%" (
-	echo Creating output directory...
-	mkdir "%OutputDir%"
-)
+if not exist "%InputDir%\" goto EmptyDir
 goto CheckChoice
 
 REM Empty directory.
@@ -59,7 +59,7 @@ REM docxTOpdf
 
 REM Check if docx2pdf is installed and available in the system PATH.
 where docx2pdf >nul 2>&1
-if %errorlevel% NEQ 0 (
+if errorlevel 1 (
 	echo docx2pdf not found in PATH. Attempting installation...
 	python -m pip install docx2pdf
 	
@@ -94,7 +94,7 @@ if %errorlevel% NEQ 0 (
 	
 	REM Verify installation again.
 	python -c "import pdf2docx" >nul 2>&1
-	if %errorlevel% NEQ 0 (
+	if errorlevel 1 (
 		echo Installation failed or command not found. & echo Please ensure Python is added to the PATH. & echo.
 		pause & exit /b
 	)

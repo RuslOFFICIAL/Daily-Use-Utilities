@@ -51,7 +51,10 @@ if [ -d "${TEMP_DIR}" ]; then
 fi
 
 # Delete files and directories.
-find "${TEMP_DIR}" -mindepth 1 -delete
+find "${TEMP_DIR}" -mindepth 1 -xdev \
+	! -path '/tmp/.X11-unix*' ! -path '/tmp/.ICE-unix*' ! -path '/tmp/.font-unix*' \
+	! -path '/tmp/.XIM-unix*' ! -path '/tmp/systemd-private-*' ! -path '/tmp/ssh-*' \
+	! -path '/tmp/tmux-*' -delete 2>/dev/null
 
 # Scan remaining stats after deletion.
 remain_bytes=0

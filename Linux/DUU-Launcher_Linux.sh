@@ -52,7 +52,7 @@ while true; do
 	while true; do
 		read -r -e -p "Enter the choice ($(printf "%s, " "${options[@]}" | sed 's/, $//')): " user_choice
 		
-		if [[ " ${options[*]} " =~ " ${user_choice} " ]]; then
+		if [[ -n "${user_choice}" && -n "${script_map[${user_choice}]+x}" ]]; then
 			selected_script="${script_map[${user_choice}]}"
 			break
 		else
@@ -67,7 +67,7 @@ while true; do
 	fi
 	
 	# Execute the selected script.
-	SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+	SCRIPT_DIR="${PWD}"
 	TARGET_SCRIPT="${SCRIPT_DIR}/${selected_script}.sh"
 	echo -e "Running \"${selected_script}\"...\n"
 	

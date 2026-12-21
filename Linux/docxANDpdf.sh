@@ -31,6 +31,8 @@ done
 echo
 read -r -e -p "Enter the source directory with input files (e.g. /Path/To/Input-Folder): " InputDir
 read -r -e -p "Enter the output directory for output files (e.g. /Path/To/Output-Folder): " OutputDir
+InputDir="${InputDir/#\~/${HOME}}"
+OutputDir="${OutputDir/#\~/${HOME}}"
 
 # Validate and Prepare Directories.
 if [ -z "${InputDir}" ] || [ ! -d "${InputDir}" ]; then
@@ -44,32 +46,34 @@ if [ ! -d "${OutputDir}" ]; then
 fi
 
 # Logic for Conversion.
+shopt -s nullglob nocaseglob
 if [ "${choicev}" == "1" ]; then
-	# DOCX to PDF.
-	if ! command -v docx2pdf &> /dev/null; then
-		echo -n "docx2pdf not found. Installing..."
-		pip3 install docx2pdf
-		echo "Success!"
+	# DOCX to PDF (LibreOffice; docx2pdf needs MS Word).
+	SOFFICE="$(command -v soffice || command -v libreoffice)"
+	if [ -z "${SOFFICE}" ]; then
+		echo -e "Error: LibreOffice not found (e.g. 'sudo apt install libreoffice-writer').\n"
+		read -r -s -p "Press [Enter] to exit..." && exit 1
 	fi
-	
 	for f in "${InputDir}"/*.docx; do
-		[ -f "${f}" ] || continue
 		echo "Processing: $(basename "${f}")"
-		docx2pdf "${f}" "${OutputDir}/$(basename "${f%.docx}.pdf")"
+		"${SOFFICE}" --headless --convert-to pdf --outdir "${OutputDir}" "${f}" >/dev/null 2>&1 \
+			|| echo "[ERROR] Failed: $(basename "${f}")"
 	done
-
 else
 	# PDF to DOCX.
 	if ! python3 -c "import pdf2docx" &> /dev/null; then
-		echo -n "'pdf2docx' not found. Installing... "
-		pip3 install pdf2docx
-		echo "Success!"
+		echo "'pdf2docx' not found. Installing..."
+		if pip3 install pdf2docx || pip3 install --break-system-packages pdf2docx; then
+			echo "Success!"
+		else
+			echo -e "[ERROR] Install failed (try a venv or pipx).\n"
+			read -r -s -p "Press [Enter] to exit..." && exit 1
+		fi
 	fi
-
 	for f in "${InputDir}"/*.pdf; do
-		[ -f "${f}" ] || continue
 		echo "Processing: $(basename "${f}")"
-		python3 -c "from pdf2docx import Converter; cv = Converter('${f}'); cv.convert('${OutputDir}/$(basename "${f%.pdf}.docx")'); cv.close()"
+		python3 -c "import sys; from pdf2docx import Converter; cv = Converter(sys.argv[1]); cv.convert(sys.argv[2]); cv.close()" \
+			"${f}" "${OutputDir}/$(basename "${f%.*}").docx"
 	done
 fi
 
