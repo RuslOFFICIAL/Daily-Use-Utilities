@@ -49,6 +49,10 @@ set "OutputDir=%OutputDir:"=%"
 REM Check directories.
 if "%InputDir%"=="" goto EmptyDir
 if not exist "%InputDir%\" goto EmptyDir
+if not exist "%OutputDir%" (
+	echo Creating output directory...
+	mkdir "%OutputDir%"
+)
 
 goto Convert
 
