@@ -34,6 +34,8 @@ done
 echo
 read -r -e -p "Enter source directory with images (e.g /Path/To/Input-Folder): " InputDir
 read -r -e -p "Enter output directory for converted images (e.g. /Path/To/Output-Folder): " OutputDir
+InputDir="${InputDir/#\~/${HOME}}"
+OutputDir="${OutputDir/#\~/${HOME}}"
 
 # Validate Directories
 if [ -z "${InputDir}" ] || [ ! -d "${InputDir}" ]; then
@@ -48,23 +50,23 @@ if [ ! -d "${OutputDir}" ]; then
 fi
 
 # Convert.
+python3 -c "import PIL" 2>/dev/null || { echo "Pillow not found. Installing..."; pip3 install Pillow || pip3 install --break-system-packages Pillow; }
+shopt -s nullglob nocaseglob
 echo -e "\nConverting .${ext} to .${target}..."
 for f in "${InputDir}"/*."${ext}"; do
-	[ -f "${f}" ] || continue
-	
-	export TARGET_FILE="${f}"
-	export OUTPUT_DIR="${OutputDir}"
-	export TARGET_EXT="${target}"
-
 	filename=$(basename "${f}")
 	base="${filename%.*}"
 	echo "Converting \"${filename}\"..."
-	
-	python3 -c "import os; from PIL import Image; from pathlib import Path; \
-	in_path = Path(os.environ['TARGET_FILE']); \
-	out_dir = Path(os.environ['OUTPUT_DIR']); \
-	im = Image.open(in_path); \
-	im.convert('RGB').save(out_dir / f'{os.path.splitext(os.path.basename(os.environ[\"TARGET_FILE\"]))[0]}.{os.environ[\"TARGET_EXT\"]}')"
+python3 - "${f}" "${OutputDir}/${base}.${target}" <<'PY'
+import sys
+from PIL import Image
+src, dst = sys.argv[1], sys.argv[2]
+with Image.open(src) as im:
+    im = im.convert("RGBA")
+    bg = Image.new("RGBA", im.size, (255, 255, 255, 255))
+    bg.alpha_composite(im)
+    bg.convert("RGB").save(dst)
+PY
 done
 
 # End.

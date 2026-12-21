@@ -51,20 +51,16 @@ if %Count%==0 (
 )
 
 echo.
-choice /c !ValidKeys! /n /m "Enter the choice (!FormattedKeys!): "
-set "ChoiceErrorLevel=%errorlevel%"
-
-set "CurrentCount=0"
+:Ask
+set "UserChoice="
+set /p "UserChoice=Enter the choice (!FormattedKeys!): "
+set "SelectedScript="
 for /f "usebackq tokens=1,2,3 delims=|" %%A in ("%CommandsFile%") do (
-	set "Key=%%A"
-	set "Script=%%C"
-	if "!Key:~0,1!" neq "#" if "!Key!" neq "" (
-		set /a "CurrentCount+=1"
-		if !CurrentCount!==%ChoiceErrorLevel% (
-			set "SelectedKey=!Key!"
-			set "SelectedScript=!Script!"
-		)
-	)
+	if "%%A"=="!UserChoice!" set "SelectedScript=%%C"
+)
+if not defined SelectedScript (
+	echo Invalid choice, please try again.
+	goto Ask
 )
 
 if /i "!SelectedScript!"=="Exit" goto End

@@ -3,7 +3,7 @@ cd /d "%~dp0"
 setlocal
 
 REM Admin check.
-net session >nul 2>&1
+fltmc >nul 2>&1
 if %errorlevel% equ 0 (
 	goto GR
 ) else (
@@ -38,10 +38,11 @@ goto Check
 
 REM Check.
 :Check
-echo Running command "sfc /scannow"...
-sfc /scannow
-echo. & echo Running command "DISM /Online /Cleanup-Image /RestoreHealth"...
+echo Running command "DISM /Online /Cleanup-Image /RestoreHealth"...
 DISM /Online /Cleanup-Image /RestoreHealth
+
+echo. & echo Running command "sfc /scannow"...
+sfc /scannow
 goto End
 
 :End

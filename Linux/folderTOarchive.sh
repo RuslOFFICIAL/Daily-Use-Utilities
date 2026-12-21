@@ -28,21 +28,30 @@ if [ -z "${SourceDir}" ] || [ -z "${ArchivePath}" ]; then
 	echo -e "No valid directory or output path was provided.\n"
 	read -r -s -p "Press [Enter] to exit..." && exit 1
 fi
+SourceDir="${SourceDir/#\~/${HOME}}"
+ArchivePath="${ArchivePath/#\~/${HOME}}"
 
-if [ -f "${ArchivePath}" ]; then
-	echo "Removing existing file..."
-	rm -f "${ArchivePath}"
-	if [ -f "${ArchivePath}" ]; then
-		echo -e "[ERROR] Could not delete existing archive. Please check permissions.\n"
-		read -r -s -p "Press [Enter] to exit..." && exit 1
-	fi
+if [ ! -d "${SourceDir}" ]; then
+	echo -e "[ERROR] Source directory does not exist.\n"
+	read -r -s -p "Press [Enter] to exit..." && exit 1
+fi
+SourceDir="$(cd "${SourceDir}" && pwd)"
+if [[ "$(realpath -m "${ArchivePath}")" == "${SourceDir}"/* ]]; then
+	echo -e "[ERROR] The archive can't be created inside the folder being archived.\n"
+	read -r -s -p "Press [Enter] to exit..." && exit 1
+fi
+if [ -e "${ArchivePath}" ]; then
+	read -r -p "'${ArchivePath}' exists. Overwrite? (y/N) " ow
+	[[ "${ow}" =~ ^[Yy] ]] || { echo -e "\nCancelled.\n"; read -r -s -p "Press [Enter] to exit..."; exit 0; }
 fi
 
-# Compress.
+# Compress to a temp file first, so a failure never destroys an existing archive.
 echo "Compressing files..."
-if tar -czvf "${ArchivePath}" -C "$(dirname "${SourceDir}")" "$(basename "${SourceDir}")"; then
+if tar -czf "${ArchivePath}.part" -C "$(dirname "${SourceDir}")" "$(basename "${SourceDir}")" \
+	&& mv -f "${ArchivePath}.part" "${ArchivePath}"; then
 	echo -e "\nSuccess! Created: ${ArchivePath}"
 else
+	rm -f "${ArchivePath}.part"
 	echo -e "\n[ERROR] An error occurred during compression."
 fi
 

@@ -17,7 +17,7 @@ if [ -f "$FILE_PATH" ]; then
 	else
 		echo "File not blocked."
 	fi
-	echo && "$FILE_PATH"
+	echo && bash "$FILE_PATH"
 else
 	echo "File not found: '$FILE_PATH'"
 	read -r -s -p "Press [Enter] to continue..." && exit 1

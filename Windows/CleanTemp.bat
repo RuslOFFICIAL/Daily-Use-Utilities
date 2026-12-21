@@ -3,7 +3,7 @@ cd /d "%~dp0"
 setlocal enabledelayedexpansion
 
 REM Admin check.
-net session >nul 2>&1
+fltmc >nul 2>&1
 if %errorlevel% equ 0 (
 	goto GR
 ) else (
@@ -30,7 +30,7 @@ goto Confirm
 
 REM Confirmation.
 :Confirm
-set /p "Confirmation=Run this script? (Y/n) "
+set /p "Confirmation=Run this script? (y/N) "
 if /i not "%Confirmation%"=="Y" (
 	echo. & echo Operation cancelled by user. & echo.
 	pause & exit /b
@@ -46,7 +46,7 @@ if not exist "%TempDir%" mkdir "%TempDir%"
 
 if not exist "%TempDir%\" (
     echo [ERROR] Could not resolve a valid Temp directory. & echo.
-    pause & exit
+    pause & exit /b
 )
 
 REM Scan initial stats before deletion.

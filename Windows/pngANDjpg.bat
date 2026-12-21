@@ -43,13 +43,13 @@ REM User input.
 :UserInput
 set /p InputDir="Enter source directory with images (e.g. C:\Path\To\Input-Folder): "
 set /p OutputDir="Enter output directory for converted images (e.g. C:\Path\To\Output-Folder): "
+set "InputDir=%InputDir:"=%"
+set "OutputDir=%OutputDir:"=%"
 
 REM Check directories.
 if "%InputDir%"=="" goto EmptyDir
-if not exist "%OutputDir%" (
-	echo Creating output directory...
-	mkdir "%OutputDir%"
-)
+if not exist "%InputDir%\" goto EmptyDir
+
 goto Convert
 
 REM Convertation.
@@ -58,8 +58,12 @@ echo Converting ".%ext%" to ".%target%"...
 
 for %%f in ("%InputDir%\*.%ext%") do (
 	echo Converting "%%~nxf"...
-	python -c "from PIL import Image; import os; im = Image.open(os.path.join(r'%InputDir%', r'%%f')); im.convert('RGB').save(os.path.join(r'%OutputDir%', r'%%~nf.%target%'))"
+	python -c "from PIL import Image; im=Image.open(r'%%f').convert('RGBA'); bg=Image.new('RGBA',im.size,(255,255,255,255)); bg.alpha_composite(im); bg.convert('RGB').save(r'%OutputDir%\%%~nf.%target%')"
 )
+goto End
+
+:EmptyDir
+echo No valid directory was provided.
 goto End
 
 REM End.
