@@ -58,7 +58,7 @@ cp "${INCLUDE_FILE_1}" "${CONFIGS_DIR}"
 if [ -n "${Executable}" ]; then
 	echo "Done!" && echo -n "Applying executable permissions... "
 	
-	(cd "${STAGING_DIR}" && chmod +x "${Executable}" 2>/dev/null)
+	(cd "${STAGING_DIR}" && chmod +x ${Executable} 2>/dev/null)
 fi
 
 echo "Done!" && echo -n "Compressing into .tar.gz file... "

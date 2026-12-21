@@ -20,6 +20,8 @@ REM User input.
 :UserInput
 set /p "SourceDir=Enter the directory path to archive: (e.g. Path\To\Folder) "
 set /p "ArchivePath=Enter the destination .ZIP path (e.g. Path\To\File.zip): "
+set "SourceDir=%SourceDir:"=%"
+set "ArchivePath=%ArchivePath:"=%"
 goto Check
 
 REM Check.
@@ -39,9 +41,15 @@ if not exist "%SourceDir%\" (
 	echo [ERROR] Source directory not found.
 	goto End
 )
-if exist "%ArchivePath%" (
-	set /p "Ow='%ArchivePath%' exists. Overwrite? (y/N) "
-	if /i not "!Ow!"=="Y" ( echo Cancelled. & goto End )
+if exist "%ArchivePath%" goto ConfirmOverwrite
+goto Compress
+
+:ConfirmOverwrite
+set "Ow="
+set /p "Ow='%ArchivePath%' exists. Overwrite? (y/N) "
+if /i not "%Ow%"=="Y" (
+	echo Cancelled.
+	goto End
 )
 goto Compress
 
