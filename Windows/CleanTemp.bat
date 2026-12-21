@@ -3,13 +3,11 @@ cd /d "%~dp0"
 setlocal enabledelayedexpansion
 
 REM Admin check.
-fltmc >nul 2>&1
-if %errorlevel% equ 0 (
-	goto GR
-) else (
+fltmc >nul 2>&1 || (
 	echo Failure: This script must be run as an Administrator. & echo.
-	pause & exit /b
+	pause & exit /b 1
 )
+goto GR
 
 REM Getting ready.
 :GR
