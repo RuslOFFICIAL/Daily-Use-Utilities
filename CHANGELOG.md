@@ -6,6 +6,12 @@ Each version's date is the date of its last commit.
 
 ## [Unreleased]
 
+### Changed
+- Rewrote `README.md`.
+
+### Fixed
+- Bug in Windows `docxTOpdf`.
+
 ## [7.8.0] - 2026-12-21
 
 ### Added

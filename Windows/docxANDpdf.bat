@@ -93,7 +93,7 @@ REM pdfTOdocx
 
 REM Check if pdf2docx is installed and available in the system PATH.
 python -c "import pdf2docx" >nul 2>&1
-if %errorlevel% NEQ 0 (
+if errorlevel 1 (
 	echo pdf2docx not found. Attempting installation...
 	python -m pip install pdf2docx
 	
