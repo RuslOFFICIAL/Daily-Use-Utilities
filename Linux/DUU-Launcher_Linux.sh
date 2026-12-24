@@ -25,7 +25,7 @@ if [ ! -f "${COMMANDS_FILE}" ]; then
 fi
 
 while true; do
-	echo -e "DUU-Launcher ${DUU_Version}\n"
+	echo -e "DUU-Launcher v${DUU_Version}\n"
 	
 	# Display options and build selection array.
 	declare -A script_map

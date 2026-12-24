@@ -13,7 +13,7 @@ if exist "%VariablesFile%" (
 	echo Warning: File not found at '%VariablesFile%'! & echo Check if there is that file or download it from the repository! & echo.
 )
 
-echo pngANDjpg %pngANDjpg_Version% & echo.
+echo pngANDjpg v%pngANDjpg_Version% & echo.
 
 REM Check if Pillow is installed.
 python -c "import PIL" >nul 2>&1

@@ -13,7 +13,7 @@ if exist "%VariablesFile%" (
 	echo Warning: File not found at '%VariablesFile%'! & echo Check if there is that file or download it from the repository! & echo.
 )
 
-echo docxANDpdf %docxANDpdf_Version% & echo.
+echo docxANDpdf v%docxANDpdf_Version% & echo.
 goto Choice
 
 REM Choice.

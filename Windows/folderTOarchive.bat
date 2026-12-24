@@ -13,7 +13,7 @@ if exist "%VariablesFile%" (
 	echo Warning: File not found at '%VariablesFile%'! & echo Check if there is that file or download it from the repository! & echo.
 )
 
-echo folderTOarchive %folderTOarchive_Version% & echo.
+echo folderTOarchive v%folderTOarchive_Version% & echo.
 goto UserInput
 
 REM User input.

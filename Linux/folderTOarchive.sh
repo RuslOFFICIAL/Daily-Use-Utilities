@@ -17,7 +17,7 @@ else
 	echo "Warning: File not found at '${VARIABLES_FILE}'!" && echo -e "Check if there is that file or download it from the repository!\n"
 fi
 
-echo -e "folderTOarchive ${folderTOarchive_Version}\n"
+echo -e "folderTOarchive v${folderTOarchive_Version}\n"
 
 # User Input
 read -r -e -p "Enter the directory path to archive (e.g. /Path/To/Folder): " SourceDir

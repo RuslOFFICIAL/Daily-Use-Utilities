@@ -21,7 +21,7 @@ if not exist "%CommandsFile%" (
 )
 
 :Menu
-echo DUU-Launcher %DUU_Version% & echo.
+echo DUU-Launcher v%DUU_Version% & echo.
 
 set "ValidKeys="
 set "FormattedKeys="

@@ -23,7 +23,7 @@ else
 	echo "Warning: File not found at '${VARIABLES_FILE}'!" && echo -e "Check if there is that file or download it from the repository!\n"
 fi
 
-echo "CleanTemp ${CleanTemp_Version}" && echo
+echo "CleanTemp v${CleanTemp_Version}" && echo
 
 # Confirmation.
 while true; do

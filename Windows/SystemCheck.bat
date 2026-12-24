@@ -22,7 +22,7 @@ if exist "%VariablesFile%" (
 	echo Warning: File not found at '%VariablesFile%'! & echo Check if there is that file or download it from the repository! & echo.
 )
 
-echo SystemCheck %SystemCheck_Version% & echo.
+echo SystemCheck v%SystemCheck_Version% & echo.
 goto Confirm
 
 REM Confirmation.

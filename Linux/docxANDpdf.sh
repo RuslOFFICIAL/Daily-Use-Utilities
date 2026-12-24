@@ -17,7 +17,7 @@ else
 	echo "Warning: File not found at '${VARIABLES_FILE}'!" && echo -e "Check if there is that file or download it from the repository!\n"
 fi
 
-echo -e "docxANDpdf ${docxANDpdf_Version}\n"
+echo -e "docxANDpdf v${docxANDpdf_Version}\n"
 
 # Menu Choice.
 while true; do

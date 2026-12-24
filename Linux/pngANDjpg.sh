@@ -17,7 +17,7 @@ else
 	echo "Warning: File not found at '${VARIABLES_FILE}'!" && echo -e "Check if there is that file or download it from the repository!\n"
 fi
 
-echo "pngANDjpg ${pngANDjpg_Version}" && echo
+echo "pngANDjpg v${pngANDjpg_Version}" && echo
 
 # Menu Selection.
 while true; do

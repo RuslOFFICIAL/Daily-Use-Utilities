@@ -23,7 +23,7 @@ if exist "%VariablesFile%" (
 	echo Warning: File not found at '%VariablesFile%'! & echo Check if there is that file or download it from the repository! & echo.
 )
 
-echo CleanTemp %CleanTemp_Version% & echo.
+echo CleanTemp v%CleanTemp_Version% & echo.
 goto Confirm
 
 REM Confirmation.
