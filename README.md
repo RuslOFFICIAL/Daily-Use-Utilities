@@ -83,13 +83,15 @@ Run the script for your target in `Compress-For-Release/`:
 
 A change in the first two numbers means a notable change.
 A change in the third means a small one.
-See the [CHANGELOG.md](CHANGELOG.md).
+
+See the [changelog](CHANGELOG.md).
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), the [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and the [CONTRIBUTORS.md](CONTRIBUTORS.md).
-Report security problems privately, as described in [SECURITY.md](SECURITY.md).
+See the [contributing guide](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md) and the [list of contributors](CONTRIBUTORS.md).
+
+Report security problems privately, as described in the [security policy](SECURITY.md).
 
 ## License
 
-See [LICENSE.md](LICENSE.md).
+See the [license](LICENSE.md). By contributing, you agree that your contributions will be licensed under the project's [license](LICENSE.md).
