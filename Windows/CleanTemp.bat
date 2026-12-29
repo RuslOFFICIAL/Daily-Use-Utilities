@@ -18,7 +18,11 @@ set "CacheFile=%~dp0CleanTemp_Cache.tmp"
 
 REM Configs.
 if exist "%VariablesFile%" (
-	for /f "usebackq eol=# tokens=1,2 delims==" %%A in ("%VariablesFile%") do set "%%A=%%~B"
+	for /f "usebackq eol=# tokens=1,2 delims==" %%A in ("%VariablesFile%") do (
+		set "k=%%~A"
+		set "v=%%~B"
+		if /i "!k!"=="CleanTemp_Version" set "CleanTemp_Version=!v!"
+	)
 ) else (
 	echo Warning: File not found at '%VariablesFile%'! & echo Check if there is that file or download it from the repository! & echo.
 )

@@ -8,10 +8,14 @@ VARIABLES_FILE="../Configs/${VARIABLES_FILE_NAME}"
 
 # Configs.
 if [ -f "${VARIABLES_FILE}" ]; then
-	while IFS='=' read -r key value; do
-		[[ "${key}" =~ ^#.* ]] || [[ -z "${key}" ]] && continue
-		clean_value="${value%$'\r'}"
-		export "${key}=${clean_value}"
+	while IFS='=' read -r key value || [[ -n "${key}" ]]; do
+		value="${value%$'\r'}"
+		case "${key}" in
+			folderTOarchive_Version) ;;
+			*) continue ;;
+		esac
+		[[ "${value}" =~ ^[A-Za-z0-9._*?/[:space:]-]+$ ]] || continue
+		printf -v "${key}" '%s' "${value}"
 	done < "${VARIABLES_FILE}"
 else
 	echo "Warning: File not found at '${VARIABLES_FILE}'!" && echo -e "Check if there is that file or download it from the repository!\n"
