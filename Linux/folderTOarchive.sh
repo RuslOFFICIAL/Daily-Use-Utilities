@@ -47,11 +47,12 @@ fi
 
 # Compress to a temp file first, so a failure never destroys an existing archive.
 echo "Compressing files..."
-if tar -czf "${ArchivePath}.part" -C "$(dirname "${SourceDir}")" "$(basename "${SourceDir}")" \
-	&& mv -f "${ArchivePath}.part" "${ArchivePath}"; then
+TmpFile="$(mktemp "${ArchivePath}.XXXXXX")" || exit 1
+if tar -czf "${TmpFile}" -C "$(dirname "${SourceDir}")" -- "$(basename "${SourceDir}")" \
+	&& mv -f "${TmpFile}" "${ArchivePath}"; then
 	echo -e "\nSuccess! Created: ${ArchivePath}"
 else
-	rm -f "${ArchivePath}.part"
+	rm -f "${TmpFile}"
 	echo -e "\n[ERROR] An error occurred during compression."
 fi
 

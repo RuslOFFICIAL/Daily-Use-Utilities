@@ -62,13 +62,8 @@ if [ "${choicev}" == "1" ]; then
 else
 	# PDF to DOCX.
 	if ! python3 -c "import pdf2docx" &> /dev/null; then
-		echo "'pdf2docx' not found. Installing..."
-		if pip3 install pdf2docx || pip3 install --break-system-packages pdf2docx; then
-			echo "Success!"
-		else
-			echo -e "[ERROR] Install failed (try a venv or pipx).\n"
-			read -r -s -p "Press [Enter] to exit..."; exit 1
-		fi
+		echo "[ERROR] 'pdf2docx' is missing. Install it in a venv, then run again."
+		read -r -s -p "Press [Enter] to exit..."; exit 1
 	fi
 	for f in "${InputDir}"/*.pdf; do
 		echo "Processing: $(basename "${f}")"

@@ -50,7 +50,7 @@ if [ ! -d "${OutputDir}" ]; then
 fi
 
 # Convert.
-python3 -c "import PIL" 2>/dev/null || { echo "Pillow not found. Installing..."; pip3 install Pillow || pip3 install --break-system-packages Pillow; }
+python3 -c "import PIL" 2>/dev/null || { echo "[ERROR] 'Pillow' is missing. Install it in a 'venv', then run again."; exit 1; }
 shopt -s nullglob nocaseglob
 echo -e "\nConverting .${ext} to .${target}..."
 for f in "${InputDir}"/*."${ext}"; do

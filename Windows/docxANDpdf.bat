@@ -1,6 +1,11 @@
 @echo off
 cd /d "%~dp0"
-setlocal
+setlocal disabledelayedexpansion
+
+fltmc >nul 2>&1 && (
+	echo Run this utility without Administrator rights. & echo.
+	pause & exit /b 1
+)
 
 REM Variables.
 set "VariablesFileName=Variables.conf"
@@ -62,21 +67,10 @@ if "%choicev%"=="1" (
 REM docxTOpdf
 :docxtopdf
 
-REM Check if docx2pdf is installed and available in the system PATH.
-where docx2pdf >nul 2>&1
-if errorlevel 1 (
-	echo docx2pdf not found in PATH. Attempting installation...
-	python -m pip install docx2pdf
-	
-	REM Verify installation again.
-	where docx2pdf >nul 2>&1
-	if %errorlevel% NEQ 0 (
-		echo Installation failed or command not found. & echo Please ensure Python is added to the PATH. & echo.
-		pause & exit /b
-	)
-) else (
-	echo docx2pdf has been found.
-	goto Convert1
+REM Check if docx2pdf is available.
+where docx2pdf >nul 2>&1 || (
+	echo Missing command. Run: python -m pip install docx2pdf
+	pause & exit /b 1
 )
 
 REM Convert docxTOpdf.
@@ -92,27 +86,16 @@ REM pdfTOdocx
 :pdftodocx
 
 REM Check if pdf2docx is installed and available in the system PATH.
-python -c "import pdf2docx" >nul 2>&1
-if errorlevel 1 (
-	echo pdf2docx not found. Attempting installation...
-	python -m pip install pdf2docx
-	
-	REM Verify installation again.
-	python -c "import pdf2docx" >nul 2>&1
-	if errorlevel 1 (
-		echo Installation failed or command not found. & echo Please ensure Python is added to the PATH. & echo.
-		pause & exit /b
-	)
-) else (
-	echo pdf2docx has been found.
-	goto Convert2
+python -c "import pdf2docx" >nul 2>&1 || (
+	echo Missing package. Run: python -m pip install --user pdf2docx
+	pause & exit /b 1
 )
 
 REM Convert pdfTOdocx.
 :Convert2
 for %%f in ("%InputDir%\*.pdf") do (
 	echo Processing: %%~nxf
-	python -c "from pdf2docx import Converter; cv = Converter(r'%%f'); cv.convert(r'%OutputDir%\%%~nf.docx'); cv.close()"
+	python -c "import sys; from pdf2docx import Converter; cv = Converter(sys.argv[1]); cv.convert(sys.argv[2]); cv.close()" "%%f" "%OutputDir%\%%~nf.docx"
 )
 goto End
 

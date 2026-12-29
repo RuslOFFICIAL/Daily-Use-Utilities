@@ -58,9 +58,8 @@ del "%CacheFile%" >nul 2>&1
 REM Deletion.
 echo Deleting the contents of the folder "%TempDir%"... & echo.
 
-REM Files.
-echo Files:
-del /q /s "%TempDir%\*"
+REM Top-level files only; no '/s', so junctions aren't followed.
+del /q "%TempDir%\*"
 
 REM Directories.
 echo. & echo Directories:

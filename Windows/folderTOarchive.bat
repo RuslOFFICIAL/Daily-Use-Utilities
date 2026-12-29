@@ -1,6 +1,12 @@
 @echo off
 cd /d "%~dp0"
-setlocal
+setlocal disabledelayedexpansion
+
+REM Admin check.
+fltmc >nul 2>&1 && (
+	echo Run this utility without Administrator rights. & echo.
+	pause & exit /b 1
+)
 
 REM Variables.
 set "VariablesFileName=Variables.conf"
@@ -56,9 +62,9 @@ goto Compress
 REM Compress.
 :Compress
 echo Compressing files...
-powershell -NoProfile -Command "Compress-Archive -LiteralPath '%SourceDir%' -DestinationPath '%ArchivePath%' -Force"
+powershell -NoProfile -Command "Compress-Archive -LiteralPath $env:SourceDir -DestinationPath $env:ArchivePath -Force"
 if %errorlevel% EQU 0 (
-	echo. & echo Success! Created: %ArchivePath%
+	echo. & echo Success! Created: "%ArchivePath%"
 ) else (
 	echo. & echo [ERROR] An error occurred during compression.
 )

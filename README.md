@@ -54,7 +54,7 @@ The other utilities don't need them.
 | PNG to JPG and back | Python | Python 3, pip |
 | SystemCheck | Built-in tools | `debsums` (Debian/Ubuntu) |
 
-The scripts try to install missing Python packages (`docx2pdf`, `pdf2docx`, `Pillow`) with pip.
+The scripts don't install Python packages. Install `docx2pdf`, `pdf2docx` and `Pillow` yourself (on Linux, in a venv).
 On Windows, Python has to be in `PATH`.
 
 ## Configuration

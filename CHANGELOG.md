@@ -8,6 +8,21 @@ Each version's date is the date of its last commit.
 
 ## [Unreleased]
 
+## [8.0.0] - 2026-12-29
+
+### Changed
+- Linux launcher runs utilities other than `CleanTemp` and `SystemCheck` without root.
+- Windows conversion and archive utilities refuse to run as Administrator.
+- Missing Python packages are no longer installed automatically.
+- Launchers no longer remove download protection.
+- `Compress-For-Release_Win.bat` runs only the two release scripts.
+
+### Security
+- Fixed code injection through file names in Windows `docxANDpdf` and `pngANDjpg`.
+- Stopped Windows `CleanTemp` from following directory junctions when deleting files.
+- Fixed PowerShell and CMD injection through paths in `folderTOarchive.bat` and `Windows-ZIP.bat`.
+- Unpredictable temporary file name in `folderTOarchive.sh`.
+
 ## [7.8.1] - 2026-12-26
 
 ### Added

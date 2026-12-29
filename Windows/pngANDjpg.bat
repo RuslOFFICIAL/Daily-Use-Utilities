@@ -1,6 +1,12 @@
 @echo off
 cd /d "%~dp0"
-setlocal
+setlocal disabledelayedexpansion
+
+REM Admin check.
+fltmc >nul 2>&1 && (
+	echo Run this utility without Administrator rights. & echo.
+	pause & exit /b 1
+)
 
 REM Variables.
 set "VariablesFileName=Variables.conf"
@@ -16,10 +22,9 @@ if exist "%VariablesFile%" (
 echo pngANDjpg v%pngANDjpg_Version% & echo.
 
 REM Check if Pillow is installed.
-python -c "import PIL" >nul 2>&1
-if %errorlevel% NEQ 0 (
-	echo Pillow not found. Attempting installation...
-	python -m pip install Pillow & echo.
+python -c "import PIL" >nul 2>&1 || (
+	echo Missing package. Run: python -m pip install --user Pillow
+	pause & exit /b 1
 )
 
 :Menu
@@ -62,7 +67,7 @@ echo Converting ".%ext%" to ".%target%"...
 
 for %%f in ("%InputDir%\*.%ext%") do (
 	echo Converting "%%~nxf"...
-	python -c "from PIL import Image; im=Image.open(r'%%f').convert('RGBA'); bg=Image.new('RGBA',im.size,(255,255,255,255)); bg.alpha_composite(im); bg.convert('RGB').save(r'%OutputDir%\%%~nf.%target%')"
+	python -c "import sys; from PIL import Image; im=Image.open(sys.argv[1]).convert('RGBA'); bg=Image.new('RGBA',im.size,(255,255,255,255)); bg.alpha_composite(im); bg.convert('RGB').save(sys.argv[2])" "%%f" "%OutputDir%\%%~nf.%target%"
 )
 goto End
 

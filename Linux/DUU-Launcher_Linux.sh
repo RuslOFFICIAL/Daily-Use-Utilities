@@ -72,7 +72,12 @@ while true; do
 	echo -e "Running \"${selected_script}\"...\n"
 	
 	if [ -f "${TARGET_SCRIPT}" ]; then
-		bash "${TARGET_SCRIPT}"
+		if [[ "${selected_script}" != "CleanTemp" && "${selected_script}" != "SystemCheck" \
+			&& "${EUID}" -eq 0 && -n "${SUDO_USER}" && "${SUDO_USER}" != "root" ]]; then
+			sudo -u "${SUDO_USER}" -H bash "${TARGET_SCRIPT}"
+		else
+			bash "${TARGET_SCRIPT}"
+		fi
 	else
 		echo "[ERROR]: Could not find script at ${TARGET_SCRIPT}"
 	fi

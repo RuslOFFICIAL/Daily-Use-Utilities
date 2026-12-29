@@ -53,7 +53,7 @@ REM Create the output directory if it doesn't exist.
 if not exist "%ZipFolder%" mkdir "%ZipFolder%"
 
 REM Use PowerShell to compress the staging contents.
-powershell -Command "Compress-Archive -Path '%StagingDir%\*' -DestinationPath '%ZipFile%' -Force"
+powershell -NoProfile -Command "Compress-Archive -Path (Join-Path $env:StagingDir '*') -DestinationPath $env:ZipFile -Force"
 
 echo.
 echo Cleaning up temporary folders...
