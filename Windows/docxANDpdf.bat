@@ -1,6 +1,6 @@
 @echo off
 cd /d "%~dp0"
-setlocal disabledelayedexpansion
+setlocal enabledelayedexpansion
 
 fltmc >nul 2>&1 && (
 	echo Run this utility without Administrator rights. & echo.

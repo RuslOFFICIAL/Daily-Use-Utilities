@@ -1,6 +1,6 @@
 @echo off
 cd /d "%~dp0"
-setlocal disabledelayedexpansion
+setlocal enabledelayedexpansion
 
 REM Admin check.
 fltmc >nul 2>&1 && (
