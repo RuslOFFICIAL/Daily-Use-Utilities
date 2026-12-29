@@ -1,6 +1,6 @@
 @echo off
 cd /d "%~dp0"
-setlocal
+setlocal enabledelayedexpansion
 
 REM Variables.
 set "VariablesFileName=Variables.conf"
