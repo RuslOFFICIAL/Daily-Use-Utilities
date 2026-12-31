@@ -3,7 +3,7 @@ cd /d "%~dp0"
 setlocal enabledelayedexpansion
 
 fltmc >nul 2>&1 && (
-	echo Run this utility without Administrator rights. & echo.
+	echo Run this utility without Administrator rights. && echo.
 	pause & exit /b 1
 )
 
@@ -19,15 +19,15 @@ if exist "%VariablesFile%" (
 		if /i "!k!"=="docxANDpdf_Version" set "docxANDpdf_Version=!v!"
 	)
 ) else (
-	echo Warning: File not found at '%VariablesFile%'! & echo Check if there is that file or download it from the repository! & echo.
+	echo Warning: File not found at '%VariablesFile%'! && echo Check if there is that file or download it from the repository! && echo.
 )
 
-echo docxANDpdf v%docxANDpdf_Version% & echo.
+echo docxANDpdf v%docxANDpdf_Version% && echo.
 goto Choice
 
 REM Choice.
 :Choice
-echo 1. DOCX to PDF & echo 2. PDF to DOCX
+echo 1. DOCX to PDF && echo 2. PDF to DOCX
 set /p choicev="Insert the choice (1, 2): "
 goto UserInput
 
@@ -108,5 +108,5 @@ goto End
 REM End.
 :End
 endlocal
-echo. & echo Done!
+echo. && echo Done!
 pause

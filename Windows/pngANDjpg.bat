@@ -4,7 +4,7 @@ setlocal enabledelayedexpansion
 
 REM Admin check.
 fltmc >nul 2>&1 && (
-	echo Run this utility without Administrator rights. & echo.
+	echo Run this utility without Administrator rights. && echo.
 	pause & exit /b 1
 )
 
@@ -20,10 +20,10 @@ if exist "%VariablesFile%" (
 		if /i "!k!"=="pngANDjpg_Version" set "pngANDjpg_Version=!v!"
 	)
 ) else (
-	echo Warning: File not found at '%VariablesFile%'! & echo Check if there is that file or download it from the repository! & echo.
+	echo Warning: File not found at '%VariablesFile%'! && echo Check if there is that file or download it from the repository! && echo.
 )
 
-echo pngANDjpg v%pngANDjpg_Version% & echo.
+echo pngANDjpg v%pngANDjpg_Version% && echo.
 
 REM Check if Pillow is installed.
 python -c "import PIL" >nul 2>&1 || (
@@ -33,7 +33,7 @@ python -c "import PIL" >nul 2>&1 || (
 
 :Menu
 REM Images convertation choice.
-echo 1. PNG to JPG & echo 2. JPG to PNG
+echo 1. PNG to JPG && echo 2. JPG to PNG
 set /p choice="Insert the choice (1, 2): "
 
 if "%choice%"=="1" (
@@ -82,5 +82,5 @@ goto End
 REM End.
 :End
 endlocal
-echo. & echo Done!
+echo. && echo Done!
 pause

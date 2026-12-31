@@ -16,10 +16,10 @@ if exist "%VariablesFile%" (
 		if /i "!k!"=="DUU_Version" set "DUU_Version=!v!"
 	)
 ) else (
-	echo Warning: File not found at '%VariablesFile%'! & echo Check if there is that file or download it from the repository! & echo.
+	echo Warning: File not found at '%VariablesFile%'! && echo Check if there is that file or download it from the repository! && echo.
 )
 
-echo Windows-ZIP %DUU_Version% & echo.
+echo Windows-ZIP %DUU_Version% && echo.
 goto CompressingProc
 
 REM Compressing process.
@@ -52,7 +52,7 @@ if not exist "%ConfigsDir%" mkdir "%ConfigsDir%"
 copy "%VariablesFile%" "%ConfigsDir%" >nul
 copy "%IncludeFile1%" "%ConfigsDir%" >nul
 
-echo. & echo Compressing into .zip file...
+echo. && echo Compressing into .zip file...
 REM Create the output directory if it doesn't exist.
 if not exist "%ZipFolder%" mkdir "%ZipFolder%"
 
@@ -67,5 +67,5 @@ goto End
 REM End.
 :End
 endlocal
-echo. & echo Done! & echo The release is ready inside the "Releases" folder.
+echo. && echo Done! && echo The release is ready inside the "Releases" folder.
 pause & exit

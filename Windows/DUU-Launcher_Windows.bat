@@ -16,16 +16,16 @@ if exist "%VariablesFile%" (
 		if /i "!k!"=="DUU_Version" set "DUU_Version=!v!"
 	)
 ) else (
-	echo Warning: File not found at '%VariablesFile%'! & echo Check if there is that file or download it from the repository! & echo.
+	echo Warning: File not found at '%VariablesFile%'! && echo Check if there is that file or download it from the repository! && echo.
 )
 
 if not exist "%CommandsFile%" (
-	echo [ERROR]: File not found at '%CommandsFile%'^^! & echo Check if there is that file or follow the instruction in '%CommandsFile%.example'^^! & echo.
+	echo [ERROR]: File not found at '%CommandsFile%'^^! && echo Check if there is that file or follow the instruction in '%CommandsFile%.example'^^! && echo.
 	pause & exit /b 1
 )
 
 :Menu
-echo DUU-Launcher v%DUU_Version% & echo.
+echo DUU-Launcher v%DUU_Version% && echo.
 
 set "ValidKeys="
 set "FormattedKeys="
@@ -50,7 +50,7 @@ for /f "usebackq tokens=1,2,3 delims=|" %%A in ("%CommandsFile%") do (
 )
 
 if %Count%==0 (
-	echo [ERROR]: No options found in '%CommandsFileName%'. & echo.
+	echo [ERROR]: No options found in '%CommandsFileName%'. && echo.
 	pause & exit /b 1
 )
 
@@ -71,17 +71,17 @@ if /i "!SelectedScript!"=="Exit" goto End
 
 REM Run script.
 :RunScript
-echo. & echo Running "!SelectedScript!.bat"... & echo.
+echo. && echo Running "!SelectedScript!.bat"... && echo.
 set "ScriptPath=%~dp0!SelectedScript!.bat"
 
 if exist "%ScriptPath%" (
 	call "%ScriptPath%"
-	echo. & echo Done^^!
+	echo. && echo Done^^!
 ) else (
 	echo [ERROR]: Could not find script at '%ScriptPath%'^^!
 )
 
-echo. & pause
+echo. && pause
 cls
 goto Menu
 

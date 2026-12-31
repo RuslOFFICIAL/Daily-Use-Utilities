@@ -14,15 +14,15 @@ if exist "%VariablesFile%" (
 		if /i "!k!"=="DUU_Version" set "DUU_Version=!v!"
 	)
 ) else (
-	echo Warning: File not found at '%VariablesFile%'! & echo Check if there is that file or download it from the repository! & echo.
+	echo Warning: File not found at '%VariablesFile%'! && echo Check if there is that file or download it from the repository! && echo.
 )
 
-echo Compress-For-Release_Win %DUU_Version% & echo.
+echo Compress-For-Release_Win %DUU_Version% && echo.
 
 REM Run files.
 start "" "%~dp0Windows-ZIP.bat"
 start "" "%~dp0Linux-TARGZ.sh"
 
 REM End.
-echo. & echo Done!
+echo. && echo Done!
 pause

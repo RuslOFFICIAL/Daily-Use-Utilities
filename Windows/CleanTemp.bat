@@ -4,7 +4,7 @@ setlocal enabledelayedexpansion
 
 REM Admin check.
 fltmc >nul 2>&1 || (
-	echo Failure: This script must be run as an Administrator. & echo.
+	echo Failure: This script must be run as an Administrator. && echo.
 	pause & exit /b 1
 )
 goto GR
@@ -24,20 +24,20 @@ if exist "%VariablesFile%" (
 		if /i "!k!"=="CleanTemp_Version" set "CleanTemp_Version=!v!"
 	)
 ) else (
-	echo Warning: File not found at '%VariablesFile%'! & echo Check if there is that file or download it from the repository! & echo.
+	echo Warning: File not found at '%VariablesFile%'! && echo Check if there is that file or download it from the repository! && echo.
 )
 
-echo CleanTemp v%CleanTemp_Version% & echo.
+echo CleanTemp v%CleanTemp_Version% && echo.
 goto Confirm
 
 REM Confirmation.
 :Confirm
 set /p "Confirmation=Run this script? (y/N) "
 if /i not "%Confirmation%"=="Y" (
-	echo. & echo Operation cancelled by user. & echo.
+	echo. && echo Operation cancelled by user. && echo.
 	pause & exit /b
 )
-echo. & goto Deletion
+echo. && goto Deletion
 
 REM Deletion.
 :Deletion
@@ -47,7 +47,7 @@ if "%TempDir%"=="" set "TempDir=%USERPROFILE%\AppData\Local\Temp"
 if not exist "%TempDir%" mkdir "%TempDir%"
 
 if not exist "%TempDir%\" (
-    echo [ERROR] Could not resolve a valid Temp directory. & echo.
+    echo [ERROR] Could not resolve a valid Temp directory. && echo.
     pause & exit /b
 )
 
@@ -60,13 +60,13 @@ for /f "tokens=*" %%i in ('type "%CacheFile%"') do set "%%i"
 del "%CacheFile%" >nul 2>&1
 
 REM Deletion.
-echo Deleting the contents of the folder "%TempDir%"... & echo.
+echo Deleting the contents of the folder "%TempDir%"... && echo.
 
 REM Top-level files only; no '/s', so junctions aren't followed.
 del /q "%TempDir%\*"
 
 REM Directories.
-echo. & echo Directories:
+echo. && echo Directories:
 for /d %%d in ("%TempDir%\*") do (
 	echo Deleting directory: %%~nxd
 	rd /s /q "%%d" >nul 2>&1
@@ -99,8 +99,8 @@ goto End
 
 REM End.
 :End
-endlocal & set "FileCount=%FileCount%" & set "DirCount=%DirCount%" & set "FreedMB=%FreedMB%"
-echo. & echo Done!
+endlocal && set "FileCount=%FileCount%" && set "DirCount=%DirCount%" && set "FreedMB=%FreedMB%"
+echo. && echo Done!
 echo Files deleted:		%FileCount%
 echo Directories removed:	%DirCount%
 echo Space freed:		%FreedMB% MB

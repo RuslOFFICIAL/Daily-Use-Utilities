@@ -4,7 +4,7 @@ setlocal enabledelayedexpansion
 
 REM Admin check.
 fltmc >nul 2>&1 && (
-	echo Run this utility without Administrator rights. & echo.
+	echo Run this utility without Administrator rights. && echo.
 	pause & exit /b 1
 )
 
@@ -20,10 +20,10 @@ if exist "%VariablesFile%" (
 		if /i "!k!"=="folderTOarchive_Version" set "folderTOarchive_Version=!v!"
 	)
 ) else (
-	echo Warning: File not found at '%VariablesFile%'! & echo Check if there is that file or download it from the repository! & echo.
+	echo Warning: File not found at '%VariablesFile%'! && echo Check if there is that file or download it from the repository! && echo.
 )
 
-echo folderTOarchive v%folderTOarchive_Version% & echo.
+echo folderTOarchive v%folderTOarchive_Version% && echo.
 goto UserInput
 
 REM User input.
@@ -68,14 +68,14 @@ REM Compress.
 echo Compressing files...
 powershell -NoProfile -Command "Compress-Archive -LiteralPath $env:SourceDir -DestinationPath $env:ArchivePath -Force"
 if %errorlevel% EQU 0 (
-	echo. & echo Success! Created: "%ArchivePath%"
+	echo. && echo Success! Created: "%ArchivePath%"
 ) else (
-	echo. & echo [ERROR] An error occurred during compression.
+	echo. && echo [ERROR] An error occurred during compression.
 )
 goto End
 
 REM End.
 :End
 endlocal
-echo. & echo Done!
+echo. && echo Done!
 pause
